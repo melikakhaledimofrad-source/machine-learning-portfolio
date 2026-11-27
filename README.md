@@ -81,26 +81,25 @@ Given an input movie title, the system successfully filters, vectorizes, and com
 
 # Project 04: Synthetic Data & Train/Test Split
 
-## Objective
+### Objective
 Generate a simple synthetic dataset that follows a linear relationship, add random noise, and split the data into training and test sets.
 
-## Description
+### Description
 This project uses NumPy to generate data based on the relationship `y = 3x + 2 + noise`. The samples are shuffled and divided into training (80%) and test (20%) sets.
 
-## Tech Stack
+### Tech Stack
 - Python
 - NumPy
 
-## What I Practiced
+### What I Practiced
 - Generating reproducible random data
 - Creating noise with a normal distribution
 - Shuffling sample indices
 - Splitting features and targets into training and test sets
 
-## Output
+### Output
 - Training set: 80 samples
 - Test set: 20 samples
-
 ---
 
 ## Project 05: Linear Model Prediction Overview
