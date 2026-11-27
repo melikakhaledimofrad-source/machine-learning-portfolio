@@ -9,6 +9,7 @@ Welcome to my Machine Learning repository. This repository documents hands-on ex
 | 01 | Pet Store Recommendation System | Python, Scikit-learn, Pandas, NumPy | An item-based collaborative recommendation engine using K-Nearest Neighbors (KNN) and Euclidean distance to recommend missing pet products to customers. | [View Project](01-customer-recommendation-system.ipynb) |
 | 02 | User-Genre Movie Recommender | Python, Scikit-learn, Pandas, NumPy | A user-based collaborative filtering recommender using K-Nearest Neighbors (KNN) and Euclidean distance to recommend unviewed movie genres. | [View Project](02-movies-simple-recommendation-system.ipynb) |
 | 03 | IMDB Content-Based Movie Recommender | Python, Scikit-learn, Pandas, NumPy | A content-based movie recommendation system using text vectorization (CountVectorizer) and Cosine Similarity over metadata features (cast, director, genres). | [View Project](03-movie-recommendation-system.ipynb) |
+| 04 | Synthetic Data & Train/Test Split | Python, NumPy | Generates a synthetic linear dataset with noise, shuffles the samples, and splits them into training and test sets (80/20). |
 
 ---
 
@@ -74,5 +75,28 @@ Develop a content-based recommendation engine on the IMDB Top 1000 dataset to su
 
 ### Output and Example Results
 Given an input movie title, the system successfully filters, vectorizes, and computes similarity scores to output the top 5 most contextually relevant movie recommendations based on shared cast, directors, and genres.
-
 --------------------------------------------------
+
+---
+
+# Project 04: Synthetic Data & Train/Test Split
+
+## Objective
+Generate a simple synthetic dataset that follows a linear relationship, add random noise, and split the data into training and test sets.
+
+## Description
+This project uses NumPy to generate data based on the relationship `y = 3x + 2 + noise`. The samples are shuffled and divided into training (80%) and test (20%) sets.
+
+## Tech Stack
+- Python
+- NumPy
+
+## What I Practiced
+- Generating reproducible random data
+- Creating noise with a normal distribution
+- Shuffling sample indices
+- Splitting features and targets into training and test sets
+
+## Output
+- Training set: 80 samples
+- Test set: 20 samples
