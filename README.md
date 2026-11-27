@@ -10,6 +10,7 @@ Welcome to my Machine Learning repository. This repository documents hands-on ex
 | 02 | User-Genre Movie Recommender | Python, Scikit-learn, Pandas, NumPy | A user-based collaborative filtering recommender using K-Nearest Neighbors (KNN) and Euclidean distance to recommend unviewed movie genres. | [View Project](02-movies-simple-recommendation-system.ipynb) |
 | 03 | IMDB Content-Based Movie Recommender | Python, Scikit-learn, Pandas, NumPy | A content-based movie recommendation system using text vectorization (CountVectorizer) and Cosine Similarity over metadata features (cast, director, genres). | [View Project](03-movie-recommendation-system.ipynb) |
 | 04 | Synthetic Data & Train/Test Split | Python, NumPy | Generates a synthetic linear dataset with noise, shuffles the samples, and splits them into training and test sets (80/20). | [View Project](04-SyntheticData-TrainTestSplit.ipynb) |
+| 05 | Linear Model Prediction (Matrix Operations) | Python, NumPy | Implements vectorized linear model inference using matrix multiplication (X @ w + b) across multi-feature sample observations. | [View Project](05-linear-model-prediction.ipynb) |
 
 ---
 
@@ -100,3 +101,23 @@ This project uses NumPy to generate data based on the relationship `y = 3x + 2 +
 ## Output
 - Training set: 80 samples
 - Test set: 20 samples
+
+گ
+---
+
+## Project 05: Linear Model Prediction Overview
+
+### Objective
+Demonstrate vectorized linear model prediction across multiple data observations and features using NumPy matrix multiplication and broadcasted bias addition.
+
+### Workflow and Architecture
+1. **Feature Representation**: Formulating input observations as a 2D feature matrix (e.g., housing area and room count).
+2. **Parameter Definition**: Initializing the weight vector corresponding to each feature dimension alongside a scalar bias (intercept).
+3. **Vectorized Inference**: Executing simultaneous batch prediction via the matrix multiplication operator (`@`) and linear offset (`X @ w + b`).
+
+### Skills and Technologies
+- **Languages**: Python 3
+- **Data Manipulation**: NumPy (Array Operations, Matrix Multiplication, Broadcasting)
+- **Machine Learning**: Linear Hypothesis Formulation, Forward Pass Mechanics
+- **Tools**: Jupyter Notebook, Git, GitHub
+
