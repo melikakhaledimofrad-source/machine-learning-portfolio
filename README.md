@@ -76,7 +76,6 @@ Develop a content-based recommendation engine on the IMDB Top 1000 dataset to su
 
 ### Output and Example Results
 Given an input movie title, the system successfully filters, vectorizes, and computes similarity scores to output the top 5 most contextually relevant movie recommendations based on shared cast, directors, and genres.
---------------------------------------------------
 
 ---
 
@@ -102,7 +101,6 @@ This project uses NumPy to generate data based on the relationship `y = 3x + 2 +
 - Training set: 80 samples
 - Test set: 20 samples
 
-گ
 ---
 
 ## Project 05: Linear Model Prediction Overview
