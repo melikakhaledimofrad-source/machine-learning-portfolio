@@ -11,6 +11,8 @@ Welcome to my Machine Learning repository. This repository documents hands-on ex
 | 03 | IMDB Content-Based Movie Recommender | Python, Scikit-learn, Pandas, NumPy | A content-based movie recommendation system using text vectorization (CountVectorizer) and Cosine Similarity over metadata features (cast, director, genres). | [View Project](03-movie-recommendation-system.ipynb) |
 | 04 | Synthetic Data & Train/Test Split | Python, NumPy | Generates a synthetic linear dataset with noise, shuffles the samples, and splits them into training and test sets (80/20). | [View Project](04-SyntheticData-TrainTestSplit.ipynb) |
 | 05 | Linear Model Prediction (Matrix Operations) | Python, NumPy | Implements vectorized linear model inference using matrix multiplication (X @ w + b) across multi-feature sample observations. | [View Project](05-linear-model-prediction.ipynb) |
+| 06 | Linear Regression via Normal Equation | Python, NumPy | Implements closed-form Linear Regression from scratch using NumPy Normal Equation, evaluates performance on unseen test data with MSE and R² score. | [View Project](./06-linear-regression-normal-equation.ipynb) |
+
 
 ---
 
@@ -118,3 +120,22 @@ Demonstrate vectorized linear model prediction across multiple data observations
 - **Machine Learning**: Linear Hypothesis Formulation, Forward Pass Mechanics
 - **Tools**: Jupyter Notebook, Git, GitHub
 
+---
+## Project 06: Linear Regression via Normal Equation
+
+### Objective
+Demonstrate closed-form analytical solution of Ordinary Least Squares (OLS) Linear Regression from scratch using NumPy's Normal Equation $(X^T X)^{-1} X^T y$, followed by vectorized prediction and model evaluation on unseen test data.
+
+### Workflow and Architecture
+1. **Synthetic Dataset Generation:** Synthesizing linear data with controllable Gaussian noise ($y = 3x + 2 + \epsilon$).
+2. **Train/Test Splitting:** Shuffling indices via pseudo-random permutation to partition samples into 80% training and 20% testing sets.
+3. **Design Matrix Construction:** Appending a leading bias column of ones ($np.ones$) to input features to jointly estimate the intercept and slope vector.
+4. **Closed-Form Optimization:** Solving the normal equation system $(X^T X) w = X^T y$ using `np.linalg.solve` for numerical stability.
+5. **Inference & Metric Evaluation:** Vectorized forward prediction on unseen test observations (`X[Test_idx] @ w`) and measuring performance via Mean Squared Error (MSE) and Coefficient of Determination ($R^2$).
+
+### Skills and Technologies
+- **Languages:** Python 3
+- **Linear Algebra & Vectorization:** NumPy (`np.linalg.solve`, Matrix Transpose `.T`, Matrix Multiplication `@`, `column_stack`)
+- **Evaluation Metrics:** Mean Squared Error (MSE), Residual Sum of Squares ($SS_{res}$), Total Sum of Squares ($SS_{tot}$), $R^2$ Score
+- **Tools:** Jupyter Notebook, Git, GitHub
+---
