@@ -12,6 +12,8 @@ Welcome to my Machine Learning repository. This repository documents hands-on ex
 | 04 | Synthetic Data & Train/Test Split | Python, NumPy | Generates a synthetic linear dataset with noise, shuffles the samples, and splits them into training and test sets (80/20). | [View Project](04-SyntheticData-TrainTestSplit.ipynb) |
 | 05 | Linear Model Prediction (Matrix Operations) | Python, NumPy | Implements vectorized linear model inference using matrix multiplication (X @ w + b) across multi-feature sample observations. | [View Project](05-linear-model-prediction.ipynb) |
 | 06 | Linear Regression via Normal Equation | Python, NumPy | Implements closed-form Linear Regression from scratch using NumPy Normal Equation, evaluates performance on unseen test data with MSE and R² score. | [View Project](./06-linear-regression-normal-equation.ipynb) |
+| 07 | Linear Regression via Gradient Descent | Python, NumPy, Matplotlib | Implements batch Gradient Descent optimization from scratch, iteratively minimizing Mean Squared Error (MSE) cost function and updating regression weights. | [View Project](./07-linear-regression-gradient-descent.ipynb) |
+
 
 
 ---
@@ -138,4 +140,28 @@ Demonstrate closed-form analytical solution of Ordinary Least Squares (OLS) Line
 - **Linear Algebra & Vectorization:** NumPy (`np.linalg.solve`, Matrix Transpose `.T`, Matrix Multiplication `@`, `column_stack`)
 - **Evaluation Metrics:** Mean Squared Error (MSE), Residual Sum of Squares ($SS_{res}$), Total Sum of Squares ($SS_{tot}$), $R^2$ Score
 - **Tools:** Jupyter Notebook, Git, GitHub
+---
+
+## Project 07: Linear Regression via Gradient Descent Overview
+
+### Objective
+Implement an iterative Gradient Descent optimization algorithm from scratch using NumPy to train a simple Linear Regression model, tracking the convergence of the Mean Squared Error (MSE) cost function across iterations.
+
+### Workflow and Architecture
+1. **Synthetic Data Generation**: Generated 1D linear regression samples with controlled Gaussian noise using Scikit-Learn's `make_regression`.
+2. **Loss Formulation (MSE Cost Function)**: Formulated the objective cost function as Mean Squared Error (MSE):
+   $$J(a, b) = \frac{1}{n} \sum_{i=1}^{n} (\hat{y}_i - y_i)^2$$
+3. **Analytical Gradients Computation**:
+   - Gradient with respect to slope ($a$): $\frac{\partial J}{\partial a} = \frac{2}{n} X^T (\hat{y} - y)$
+   - Gradient with respect to bias ($b$): $\frac{\partial J}{\partial b} = \frac{2}{n} \sum (\hat{y} - y)$
+4. **Parameter Updates**: Iteratively adjusted parameters in the opposite direction of the gradients:
+   $$a := a - \alpha \cdot \frac{\partial J}{\partial a}, \quad b := b - \alpha \cdot \frac{\partial J}{\partial b}$$
+5. **Convergence Visualization**: Visualized the cost function decrease across iterations to verify stable convergence.
+
+### Skills and Technologies
+- **Languages**: Python 3
+- **Data Manipulation**: NumPy, Pandas
+- **Optimization**: Gradient Descent (First-Order Optimization)
+- **Visualization**: Matplotlib
+- **Tools**: Jupyter Notebook, Git, GitHub
 ---
