@@ -13,6 +13,8 @@ Welcome to my Machine Learning repository. This repository documents hands-on ex
 | 05 | Linear Model Prediction (Matrix Operations) | Python, NumPy | Implements vectorized linear model inference using matrix multiplication (X @ w + b) across multi-feature sample observations. | [View Project](05-linear-model-prediction.ipynb) |
 | 06 | Linear Regression via Normal Equation | Python, NumPy | Implements closed-form Linear Regression from scratch using NumPy Normal Equation, evaluates performance on unseen test data with MSE and R² score. | [View Project](./06-linear-regression-normal-equation.ipynb) |
 | 07 | Linear Regression via Gradient Descent | Python, NumPy, Matplotlib | Implements batch Gradient Descent optimization from scratch, iteratively minimizing Mean Squared Error (MSE) cost function and updating regression weights. | [View Project](./07-linear-regression-gradient-descent.ipynb) |
+| 08 | House Price Prediction (Gradient Descent) | Python, Pandas, NumPy, Matplotlib | Implements univariate Linear Regression from scratch with scaled Gradient Descent on real housing data (Excel) to predict property prices based on area. | [View Project](./08-house-price-prediction-gradient-descent.ipynb) |
+
 
 
 
@@ -165,3 +167,24 @@ Implement an iterative Gradient Descent optimization algorithm from scratch usin
 - **Visualization**: Matplotlib
 - **Tools**: Jupyter Notebook, Git, GitHub
 ---
+
+---
+
+## Project 08: House Price Prediction Overview
+
+### Objective
+Predict residential real estate values given property area (square footage) by implementing a univariate Linear Regression model optimized via batch Gradient Descent from scratch, trained on tabular housing data imported from an Excel (`.xlsx`) dataset.
+
+### Workflow and Architecture
+1. **Data Ingestion & Extraction**: Loaded tabular housing transaction data using `pandas.read_excel`, extracting house area as the independent variable ($X$) and property valuation as the dependent target ($y$).
+2. **Feature Scaling & Preprocessing**: Scaled continuous area metrics ($X / 1000$) to mitigate vanishing/exploding gradients and ensure numerical stability across large property square footage values.
+3. **Iterative Parameter Optimization**: Initialized slope ($a$) and intercept ($b$) at zero, iteratively calculating hypothesis predictions ($\hat{y} = X \cdot a + b$), computing Mean Squared Error (MSE) loss, and updating parameters using analytical partial derivatives and a tuned learning rate ($\alpha = 0.001$).
+4. **Convergence Monitoring**: Tracked epoch-wise loss reduction to verify smooth mathematical convergence across optimization steps.
+5. **Inference Pipeline**: Built an interactive prediction routine scaling user input queries to output estimated market values.
+
+### Skills and Technologies
+- **Languages**: Python 3
+- **Data Manipulation**: Pandas, NumPy
+- **Visualization**: Matplotlib
+- **Concepts**: Linear Regression, Batch Gradient Descent, Feature Scaling, Loss Function Optimization (MSE)
+- **Tools**: Jupyter Notebook, Git, GitHub
