@@ -13,7 +13,7 @@ Welcome to my Machine Learning repository. This repository documents hands-on ex
 | 05 | Linear Model Prediction (Matrix Operations) | Python, NumPy | Implements vectorized linear model inference using matrix multiplication (X @ w + b) across multi-feature sample observations. | [View Project](05-linear-model-prediction.ipynb) |
 | 06 | Linear Regression via Normal Equation | Python, NumPy | Implements closed-form Linear Regression from scratch using NumPy Normal Equation, evaluates performance on unseen test data with MSE and R² score. | [View Project](./06-linear-regression-normal-equation.ipynb) |
 | 07 | Linear Regression via Gradient Descent | Python, NumPy, Matplotlib | Implements batch Gradient Descent optimization from scratch, iteratively minimizing Mean Squared Error (MSE) cost function and updating regression weights. | [View Project](./07-linear-regression-gradient-descent.ipynb) |
-| 08 | House Price Prediction (Gradient Descent) | Python, Pandas, NumPy, Matplotlib | Implements univariate Linear Regression from scratch with scaled Gradient Descent on real housing data (Excel) to predict property prices based on area. | [View Project](./08-house-price-prediction-gradient-descent.ipynb) |
+| 08 | House Price Prediction (Gradient Descent) | Python, Pandas, NumPy, Matplotlib | Implements univariate Linear Regression from scratch with scaled Gradient Descent on real housing data to predict property prices based on area. | [View Project](./08-house-price-prediction-gradient-descent.ipynb) · [Download Dataset](./HousePricePrediction.xlsx) |
 
 
 
