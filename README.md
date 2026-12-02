@@ -168,8 +168,6 @@ Implement an iterative Gradient Descent optimization algorithm from scratch usin
 - **Tools**: Jupyter Notebook, Git, GitHub
 ---
 
----
-
 ## Project 08: House Price Prediction Overview
 
 ### Objective
