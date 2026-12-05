@@ -14,6 +14,8 @@ Welcome to my Machine Learning repository. This repository documents hands-on ex
 | 06 | Linear Regression via Normal Equation | Python, NumPy | Implements closed-form Linear Regression from scratch using NumPy Normal Equation, evaluates performance on unseen test data with MSE and R² score. | [View Project](./06-linear-regression-normal-equation.ipynb) |
 | 07 | Linear Regression via Gradient Descent | Python, NumPy, Matplotlib | Implements batch Gradient Descent optimization from scratch, iteratively minimizing Mean Squared Error (MSE) cost function and updating regression weights. | [View Project](./07-linear-regression-gradient-descent.ipynb) |
 | 08 | House Price Prediction (Gradient Descent) | Python, Pandas, NumPy, Matplotlib | Implements univariate Linear Regression from scratch with scaled Gradient Descent on real housing data to predict property prices based on area. | [View Project](./08-house-price-prediction-gradient-descent.ipynb) · [Download Dataset](./HousePricePrediction.xlsx) |
+| 09 | House Price Prediction (Scikit-Learn) | Python, Scikit-learn, Pandas, NumPy | Implements univariate Linear Regression using Scikit-Learn on real housing data to predict property prices, evaluates regression metrics (MSE, MAE, MAPE, RMSE, R²), and creates an interactive inference prompt. | [View Project](./09-house-price-prediction-scikit-learn.ipynb) |
+
 
 
 
@@ -186,3 +188,29 @@ Predict residential real estate values given property area (square footage) by i
 - **Visualization**: Matplotlib
 - **Concepts**: Linear Regression, Batch Gradient Descent, Feature Scaling, Loss Function Optimization (MSE)
 - **Tools**: Jupyter Notebook, Git, GitHub
+
+---
+
+## Project 09: House Price Prediction (Scikit-Learn) Overview
+
+### Objective
+Predict residential real estate values given property area (square footage) by implementing a univariate Linear Regression model using Scikit-Learn's `LinearRegression` estimator, trained on tabular housing data imported from an Excel (`.xlsx`) dataset, and assess model goodness-of-fit using industry-standard regression metrics.
+
+### Workflow and Architecture
+1. **Data Ingestion & Integrity Check:** Loaded tabular housing transaction data using `pandas.read_excel`, checked for target missingness via `isnull().sum()`, and pruned null targets using `.dropna()` to establish a clean analytical baseline.
+2. **Feature & Target Extraction:** Isolated property area (`LotArea`) as the single independent explanatory variable ($X$) and property sale price (`SalePrice`) as the continuous dependent target ($y$).
+3. **Model Fitting & Parameter Extraction:** Fitted Scikit-Learn's `LinearRegression` estimator via Ordinary Least Squares (OLS) closed-form optimization, extracting the learned slope coefficient ($\beta_1 \approx 2.0999$) and $y$-intercept ($\beta_0 \approx 158836.15$).
+4. **Performance & Residual Evaluation:** Quantified regression error and predictive power across multiple evaluation metrics:
+   - **$R^2$ Score:** $\approx 0.0696$ (quantifying target variance explained by lot area alone)
+   - **MSE:** $\approx 5.867 \times 10^9$
+   - **MAE:** $\approx 55,121.71$
+   - **MAPE:** $\approx 0.3447$ ($34.47\%$ relative deviation)
+   - **RMSE:** $\approx 76,601.25$
+5. **Inference Pipeline:** Implemented an interactive CLI prompt accepting user-specified area inputs and serving instant property valuation estimates based on the fitted parameter equation ($\hat{y} = w \cdot x + b$).
+
+### Skills and Technologies
+- **Languages:** Python 3
+- **Data Manipulation:** NumPy, Pandas
+- **Machine Learning:** Scikit-Learn (`LinearRegression`, `metrics`)
+- **Evaluation Metrics:** $R^2$ Score, MSE, MAE, MAPE, RMSE
+- **Tools:** Jupyter Notebook, Git, GitHub
