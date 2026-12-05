@@ -15,6 +15,8 @@ Welcome to my Machine Learning repository. This repository documents hands-on ex
 | 07 | Linear Regression via Gradient Descent | Python, NumPy, Matplotlib | Implements batch Gradient Descent optimization from scratch, iteratively minimizing Mean Squared Error (MSE) cost function and updating regression weights. | [View Project](./07-linear-regression-gradient-descent.ipynb) |
 | 08 | House Price Prediction (Gradient Descent) | Python, Pandas, NumPy, Matplotlib | Implements univariate Linear Regression from scratch with scaled Gradient Descent on real housing data to predict property prices based on area. | [View Project](./08-house-price-prediction-gradient-descent.ipynb) · [Download Dataset](./HousePricePrediction.xlsx) |
 | 09 | House Price Prediction (Scikit-Learn) | Python, Scikit-learn, Pandas, NumPy | Implements univariate Linear Regression using Scikit-Learn on real housing data to predict property prices, evaluates regression metrics (MSE, MAE, MAPE, RMSE, R²), and creates an interactive inference prompt. | [View Project](./09-house-price-prediction-scikit-learn.ipynb)  .  [Download Dataset](./HousePricePrediction.xlsx) |
+| 10 | House Price Prediction (Scikit-Learn — Train/Test Split) | Python, Scikit-Learn, Pandas, NumPy | Implements univariate Linear Regression using Scikit-Learn, evaluates predictions on a held-out test set using MSE, MAE, RMSE, MAPE, and R², and includes an interactive price prediction. | [View Project](./10-house-price-prediction-train-test-split.ipynb) · [Download Dataset](./HousePricePrediction.xlsx) |
+
 
 
 
@@ -213,4 +215,37 @@ Predict residential real estate values given property area (square footage) by i
 - **Data Manipulation:** NumPy, Pandas
 - **Machine Learning:** Scikit-Learn (`LinearRegression`, `metrics`)
 - **Evaluation Metrics:** $R^2$ Score, MSE, MAE, MAPE, RMSE
+- **Tools:** Jupyter Notebook, Git, GitHub
+
+---
+
+## Project 10: House Price Prediction with a Train/Test Split Overview
+
+### Objective
+
+Train a univariate Linear Regression model using Scikit-Learn to predict residential sale prices from lot area (`LotArea`). Evaluate the model on a held-out test set to obtain a more realistic estimate of its performance on unseen data.
+
+### Workflow and Architecture
+
+1. **Data Loading and Inspection:** Load the housing dataset and inspect its dimensions and columns.
+2. **Missing-Value Handling:** Remove rows with missing values to prepare the data for modeling.
+3. **Feature and Target Selection:** Use `LotArea` as the single input feature (`X`) and `SalePrice` as the target (`y`).
+4. **Train/Test Split:** Split the observations into training and test sets using an 80/20 ratio and a fixed random state for reproducibility.
+5. **Model Training and Prediction:** Fit Scikit-Learn's `LinearRegression` model on the training set and generate predictions for the test set.
+6. **Model Evaluation:** Calculate MSE, MAE, RMSE, MAPE, and R² using the held-out test observations.
+7. **Interactive Prediction:** Accept a lot-area value and use the fitted model to estimate a sale price.
+8. **Result Interpretation:** Assess the limitations of using `LotArea` alone and identify the need to explore additional predictive features.
+
+### Results and Interpretation
+
+On the held-out test set, the model achieved an R² score of approximately **0.063**, an MAE of approximately **59,875**, an RMSE of approximately **84,789**, and a MAPE of approximately **39.3%**. These results indicate that `LotArea` alone has limited predictive power for `SalePrice`.
+
+Project 09 evaluated the model on its training data, while Project 10 uses a held-out test set. Because the evaluation procedures differ, their metrics should not be treated as a direct model-to-model comparison. The test-set evaluation in Project 10 provides a more informative estimate of performance on unseen data.
+
+### Skills and Technologies
+
+- **Language:** Python 3
+- **Data Manipulation:** Pandas, NumPy
+- **Machine Learning:** Scikit-Learn (`LinearRegression`, `train_test_split`)
+- **Evaluation:** MSE, MAE, RMSE, MAPE, R²
 - **Tools:** Jupyter Notebook, Git, GitHub
