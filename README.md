@@ -16,6 +16,9 @@ Welcome to my Machine Learning repository. This repository documents hands-on ex
 | 08 | House Price Prediction (Gradient Descent) | Python, Pandas, NumPy, Matplotlib | Implements univariate Linear Regression from scratch with scaled Gradient Descent on real housing data to predict property prices based on area. | [View Project](./08-house-price-prediction-gradient-descent.ipynb) · [Download Dataset](./HousePricePrediction.xlsx) |
 | 09 | House Price Prediction (Scikit-Learn) | Python, Scikit-learn, Pandas, NumPy | Implements univariate Linear Regression using Scikit-Learn on real housing data to predict property prices, evaluates regression metrics (MSE, MAE, MAPE, RMSE, R²), and creates an interactive inference prompt. | [View Project](./09-house-price-prediction-scikit-learn.ipynb)  .  [Download Dataset](./HousePricePrediction.xlsx) |
 | 10 | House Price Prediction (Scikit-Learn — Train/Test Split) | Python, Scikit-Learn, Pandas, NumPy | Implements univariate Linear Regression using Scikit-Learn, evaluates predictions on a held-out test set using MSE, MAE, RMSE, MAPE, and R², and includes an interactive price prediction. | [View Project](./10-house-price-prediction-train-test-split.ipynb) · [Download Dataset](./HousePricePrediction.xlsx) |
+| 11 | House Price Prediction (Linear vs. Huber Regression) | Python, Scikit-Learn, Pandas, NumPy | Compares Linear Regression and Huber Regression for house price prediction using `LotArea`, and evaluates both models on a held-out test set using MSE and R². | [View Project](./11-huber-regression-house-price.ipynb) · [Download Dataset](./HousePricePrediction.xlsx) |
+
+
 
 
 
@@ -248,4 +251,39 @@ Project 09 evaluated the model on its training data, while Project 10 uses a hel
 - **Data Manipulation:** Pandas, NumPy
 - **Machine Learning:** Scikit-Learn (`LinearRegression`, `train_test_split`)
 - **Evaluation:** MSE, MAE, RMSE, MAPE, R²
+- **Tools:** Jupyter Notebook, Git, GitHub
+
+---
+## Project 11: Robust Linear Regression with Huber Regressor & Comparison
+
+### Objective
+
+Compare standard Linear Regression with Huber Regression for predicting house prices. The experiment uses `LotArea` as the input feature and `SalePrice` as the target.
+
+### Workflow
+
+1. **Data Preparation:** Load the house price dataset and select `LotArea` and `SalePrice`.
+2. **Train/Test Split:** Divide the data into training and testing sets.
+3. **Model Training:** Train `LinearRegression` and `HuberRegressor` using the training data.
+4. **Model Evaluation:** Evaluate both models on the same test set using Mean Squared Error (MSE) and R².
+5. **Result Comparison:** Compare the evaluation metrics to determine which model performed better in this experiment.
+
+### Results and Interpretation
+
+On the held-out test set, Linear Regression achieved an MSE of approximately **610,454,639.94** and an R² score of approximately **0.0411**. Huber Regression achieved an MSE of approximately **638,153,757.70** and an R² score of approximately **-0.0024**.
+
+Based on these metrics, Linear Regression performed better than Huber Regression in this experiment: it had a lower MSE and a higher R² score. However, both models used only `LotArea` to predict `SalePrice`, and the results indicate that this single feature has limited predictive power.
+
+Huber Regression is designed to be less sensitive to large residuals, but it does not necessarily outperform standard Linear Regression on every dataset.
+
+### Difference from Project 10
+
+Project 10 focuses on training and evaluating a Linear Regression model using a train/test split. Project 11 builds on that workflow by comparing Linear Regression with Huber Regression on the same feature and test set.
+
+### Skills and Technologies
+
+- **Language:** Python 3
+- **Data Manipulation:** Pandas, NumPy
+- **Machine Learning:** Scikit-learn, Linear Regression, Huber Regression
+- **Model Evaluation:** MSE, R²
 - **Tools:** Jupyter Notebook, Git, GitHub
