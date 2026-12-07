@@ -19,6 +19,7 @@ Welcome to my Machine Learning repository. This repository documents hands-on ex
 | 11 | House Price Prediction (Linear vs. Huber Regression) | Python, Scikit-Learn, Pandas, NumPy | Compares Linear Regression and Huber Regression for house price prediction using `LotArea`, and evaluates both models on a held-out test set using MSE and R². | [View Project](./11-huber-regression-house-price.ipynb) · [Download Dataset](./HousePricePrediction.xlsx) |
 | 12 | SGD Regressor on Synthetic Data (Overfitting & Baseline Evaluation) | Python, Scikit-Learn, NumPy, Matplotlib | Implements univariate Stochastic Gradient Descent regression on synthetic data without train/test split or feature scaling, evaluating baseline metrics and analyzing optimistic evaluation / overfitting risks. | [View Project](./12-sgd-regressor-synthetic-data.ipynb) |
 | 13 | Regularized Regression Models with a Noise Feature | Python, NumPy, Matplotlib, Scikit-learn | Compares SGDRegressor, Lasso, Ridge, and ElasticNet on synthetic regression data, adding a random noise feature to visualize predictions and inspect model coefficients. | [View Project](./13-regularized-regression-noise-feature-analysis.ipynb) |
+| 14 | Regularized Regression on Diabetes Data | Python, NumPy, Pandas, Scikit-Learn | Applies Lasso regularization to the Diabetes dataset, evaluates regression performance with R², and identifies features with low or zero coefficients. | [View Project](./14-diabetes-regression-regularization.ipynb) |
 
 
 
@@ -349,3 +350,20 @@ Explore how adding a random noise feature affects regression models with differe
 - **Evaluation Limitation:** The models are fitted and examined on the generated data; the shown workflow does not include a train/test split or report held-out evaluation metrics. The plots and coefficients describe the fitted data, but do not establish generalization performance.
 
 ---
+
+## Project 14: Diabetes Regression with Lasso Regularization
+
+### Objective
+
+Apply Lasso regularization to the Diabetes dataset, evaluate the model using the R² metric, and inspect feature coefficients to identify features with smaller or zero contributions.
+
+### Workflow and Key Concepts
+
+1. **Dataset Loading:** Loads the Diabetes dataset from Scikit-Learn using `load_diabetes`.
+2. **Feature and Target Preparation:** Uses the dataset features as input variables and the `target` column as the continuous prediction target.
+3. **Train/Test Split:** Divides the dataset into training and testing subsets using `train_test_split`.
+4. **Feature Scaling:** Applies `StandardScaler` to the training features and transforms the test features using the same scaler.
+5. **Baseline Regression:** Trains an `SGDRegressor` and evaluates its performance using MSE, RMSE, MAE, MAPE, and R².
+6. **Lasso Regularization:** Trains a `Lasso` model with `alpha=0.1` and generates predictions for the test set.
+7. **Coefficient Inspection:** Examines the learned Lasso coefficients and compares their magnitudes with the corresponding feature names.
+8. **Feature Filtering:** Uses coefficient values to identify features with low or zero coefficients.
