@@ -352,35 +352,28 @@ Explore how adding a random noise feature affects regression models with differe
 
 ---
 
-
 ## Project 14: Diabetes Regression with SGD and Lasso Regularization
 
 ### Objective
-Implement stochastic gradient descent regression (`SGDRegressor`) on the Scikit-Learn Diabetes dataset, evaluate generalization performance using standard continuous evaluation metrics, and examine feature coefficient shrinkage and selection behavior using `Lasso` regularization.
+Apply `SGDRegressor` to the Scikit-Learn Diabetes dataset, evaluate its regression performance on training and testing data, and use `Lasso` regularization to examine how an L1 penalty affects feature coefficients.
 
 ### Workflow & Key Concepts
-1. **Dataset Ingestion & Exploration:** Loaded the Diabetes diagnostic dataset via `load_diabetes`, structured raw feature observations into a pandas DataFrame, and extracted predictor matrices alongside continuous disease progression targets.
-2. **Data Partitioning:** Split observations into training (80%) and testing (20%) subsets using `train_test_split(..., test_size=0.2, random_state=42)` to establish an unbiased held-out evaluation baseline.
-3. **Feature Scaling Pipeline:** Applied `StandardScaler` to normalize feature distributions across differing measurement scales, ensuring gradient-based optimization stability without introducing test-set leakage.
-4. **Baseline Model Training:** Fitted an unregularized `SGDRegressor(max_iter=1000)` on scaled training features and generated comparative train versus test predictions.
-5. **Comprehensive Metric Evaluation:** Quantified prediction accuracy using Mean Squared Error (MSE), Root Mean Squared Error (RMSE), Mean Absolute Error (MAE), Mean Absolute Percentage Error (MAPE), and the Coefficient of Determination ($R^2$).
-6. **L1 Regularization Inspection:** Fitted a `Lasso(alpha=0.1)` regressor to observe feature weight attenuation and analyze sparse weight vectors.
+1. **Dataset Loading and Inspection:** Loaded the Diabetes dataset with `load_diabetes` and inspected its feature data using a pandas DataFrame.
+2. **Feature and Target Preparation:** Retrieved the feature matrix `X` and continuous target `y` using `load_diabetes(return_X_y=True)`.
+3. **Train-Test Split:** Divided the data into training and testing subsets with `train_test_split` to evaluate the model on held-out samples.
+4. **Feature Scaling:** Used `StandardScaler`, fitting it on the training features and applying the fitted transformation to both training and testing data.
+5. **SGD Regression:** Trained an `SGDRegressor` on the scaled training data and generated predictions for both data subsets.
+6. **Model Evaluation:** Compared training and testing performance using MSE, RMSE, MAE, MAPE, and R².
+7. **Lasso Regularization:** Trained a `Lasso` model with an L1 penalty and inspected its learned coefficients.
 
-### Evaluation Results & Diagnostics
+### Evaluation & Observations
+The model was evaluated on both training and testing data using multiple regression metrics. Comparing the two sets of results helps assess how well the model generalizes to unseen samples.
 
-| Metric / Diagnostic | Training Value | Testing Value | Interpretation |
-| :--- | :--- | :--- | :--- |
-| **Mean Squared Error (MSE)** | ~2891.50 | ~2934.61 | Moderate variance in squared residuals; minimal train-test gap highlights low model variance. |
-| **Root Mean Squared Error (RMSE)** | ~53.77 | ~54.17 | Typical deviation of roughly 54 target units on unseen records. |
-| **Mean Absolute Error (MAE)** | ~43.63 | ~43.36 | Average absolute magnitude of individual prediction residuals across samples. |
-| **Mean Absolute Percentage Error (MAPE)** | ~0.3901 (39.01%) | ~0.4124 (41.24%) | Relative percentage discrepancy across continuous progression indices. |
-| **Coefficient of Determination ($R^2$)** | ~0.5241 | ~0.4461 | Explains ~44.6% of target variance on test data; indicative of solid baseline linear fit. |
-| **Lasso Learned Coefficients ($\alpha=0.1$)** | Reported in array | Reported in array | Retains non-zero weights with shrinkage; smallest absolute magnitude observed on feature index 6 (`s1` / `0.548`). |
+The coefficient of determination, R², describes how much of the target variation is explained by the model. Error metrics such as MSE, RMSE, and MAE summarize prediction errors in different ways. MAPE expresses error as a relative percentage; its interpretation should be considered carefully for targets whose values may be close to zero.
 
-### Technical Takeaway & Best Practices
-- **Generalization vs. Overfitting:** The balanced train and test scores ($R^2_{train} \approx 0.52$ vs. $R^2_{test} \approx 0.45$) show that the model learns generalizable linear relationships without memorizing training samples.
-- **Sensitivity of First-Order Solvers:** Gradient descent algorithms (`SGDRegressor`) are sensitive to feature scales; standardizing features prevents disproportionate weight updates across heterogeneous columns.
-- **Leakage Prevention:** Standard scaling parameters (`mean_`, `scale_`) must be computed exclusively on `X_train` (`fit_transform`) and applied to `X_test` via `transform` to preserve test data isolation.
-- **Direction vs. Magnitude in Weights:** Feature importance is governed by absolute coefficient magnitude ($|w_i|$), not algebraic sign. High-magnitude negative coefficients indicate strong inverse relationships rather than low utility.
-- **Sparsity Dynamics in Lasso:** L1 penalty forces less informative weights toward zero. When selecting a mild penalty ($\alpha = 0.1$), coefficients are shrunk continuously; higher regularization strengths ($\alpha \ge 1.0$) are necessary to enforce strict parameter zeroing.
-
+### Technical Takeaways
+- **Scaling for Gradient-Based Models:** Standardizing features helps `SGDRegressor` optimize more consistently when input features have different scales.
+- **Avoiding Data Leakage:** The scaler should be fitted only on the training data. The same fitted scaler is then used to transform the test data.
+- **Train-Test Comparison:** Evaluating both subsets provides a useful view of model fit and generalization; neither score alone gives the full picture.
+- **Interpreting Lasso Coefficients:** Lasso shrinks coefficients through an L1 penalty. A coefficient’s magnitude indicates the strength of its contribution within the fitted model, while its sign indicates the direction of the relationship.
+- **Feature Selection:** Lasso can set some coefficients exactly to zero, but this depends on the data and the chosen regularization strength. A small coefficient is not automatically zero or proof that a feature is unimportant in every context.
