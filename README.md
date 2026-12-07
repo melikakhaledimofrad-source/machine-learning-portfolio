@@ -17,6 +17,8 @@ Welcome to my Machine Learning repository. This repository documents hands-on ex
 | 09 | House Price Prediction (Scikit-Learn) | Python, Scikit-learn, Pandas, NumPy | Implements univariate Linear Regression using Scikit-Learn on real housing data to predict property prices, evaluates regression metrics (MSE, MAE, MAPE, RMSE, R²), and creates an interactive inference prompt. | [View Project](./09-house-price-prediction-scikit-learn.ipynb)  .  [Download Dataset](./HousePricePrediction.xlsx) |
 | 10 | House Price Prediction (Scikit-Learn — Train/Test Split) | Python, Scikit-Learn, Pandas, NumPy | Implements univariate Linear Regression using Scikit-Learn, evaluates predictions on a held-out test set using MSE, MAE, RMSE, MAPE, and R², and includes an interactive price prediction. | [View Project](./10-house-price-prediction-train-test-split.ipynb) · [Download Dataset](./HousePricePrediction.xlsx) |
 | 11 | House Price Prediction (Linear vs. Huber Regression) | Python, Scikit-Learn, Pandas, NumPy | Compares Linear Regression and Huber Regression for house price prediction using `LotArea`, and evaluates both models on a held-out test set using MSE and R². | [View Project](./11-huber-regression-house-price.ipynb) · [Download Dataset](./HousePricePrediction.xlsx) |
+| 12 | SGD Regressor on Synthetic Data (Overfitting & Baseline Evaluation) | Python, Scikit-Learn, NumPy, Matplotlib | Implements univariate Stochastic Gradient Descent regression on synthetic data without train/test split or feature scaling, evaluating baseline metrics and analyzing optimistic evaluation / overfitting risks. | [View Project](./12-sgd-regressor-synthetic-data.ipynb) |
+
 
 
 
@@ -287,3 +289,30 @@ Project 10 focuses on training and evaluating a Linear Regression model using a 
 - **Machine Learning:** Scikit-learn, Linear Regression, Huber Regression
 - **Model Evaluation:** MSE, R²
 - **Tools:** Jupyter Notebook, Git, GitHub
+
+---
+## Project 12: SGD Regressor on Synthetic Data & Evaluation Analysis
+
+### Objective
+Implement Stochastic Gradient Descent (`SGDRegressor`) on a univariate synthetic dataset generated with Gaussian noise, examine regression fit visually, and evaluate baseline training performance metrics. The project deliberately demonstrates the pitfalls of omitting data scaling and train-test splits, illustrating why overly optimistic metrics can reflect data leakage and overfitting rather than true generalization.
+
+### Workflow & Key Concepts
+1. **Synthetic Data Generation:** Generates a controlled single-feature dataset ($N=50$) using Scikit-Learn's `make_regression` with target noise ($\sigma = 5$).
+2. **Model Training via SGD:** Fits an unregularized/default `SGDRegressor` directly on raw feature values without applying feature normalization.
+3. **Visual Verification:** Plots the raw data points alongside the fitted linear regression trajectory using Matplotlib.
+4. **Performance Evaluation:** Computes standard regression evaluation metrics ($R^2$, MSE, MAE, RMSE, MAPE) on the training set.
+5. **Critical Assessment & Limitations:** Highlights the methodological risks of evaluating models strictly on training data without a held-out test set or cross-validation.
+
+### Evaluation Results & Diagnostics
+
+| Metric | Score / Value | Interpretation |
+| :--- | :--- | :--- |
+| **$R^2$ Score** | ~0.9936 | Appears exceptionally strong, but is overly optimistic due to evaluating directly on training samples. |
+| **Mean Squared Error (MSE)** | ~20.76 | Reflects average squared residual variance aligned with synthetic generator noise. |
+| **Mean Absolute Error (MAE)** | ~3.58 | Average absolute deviation between predictions and training ground truth. |
+| **Root Mean Squared Error (RMSE)** | ~4.56 | Square root of MSE; penalizes larger residual deviations in target scale. |
+| **Mean Absolute Percentage Error (MAPE)** | ~0.185 (18.5%) | Relative average percentage prediction discrepancy across samples. |
+
+### Technical Takeaway & Best Practices
+- **Overfitting Risk & Data Leakage:** Achieving $R^2 \approx 0.99$ on small synthetic datasets without a held-out validation set hides true generalization errors. In real-world workflows, a strict train/test split or K-Fold validation is essential.
+- **Importance of Feature Scaling:** `SGDRegressor` optimizes weights via iterative gradient steps and is mathematically sensitive to feature scales. While standard scaling was imported (`StandardScaler`), omitting it in gradient-based algorithms can cause slower convergence or numerical instability on multi-scale datasets.
