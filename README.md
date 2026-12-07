@@ -19,7 +19,8 @@ Welcome to my Machine Learning repository. This repository documents hands-on ex
 | 11 | House Price Prediction (Linear vs. Huber Regression) | Python, Scikit-Learn, Pandas, NumPy | Compares Linear Regression and Huber Regression for house price prediction using `LotArea`, and evaluates both models on a held-out test set using MSE and R². | [View Project](./11-huber-regression-house-price.ipynb) · [Download Dataset](./HousePricePrediction.xlsx) |
 | 12 | SGD Regressor on Synthetic Data (Overfitting & Baseline Evaluation) | Python, Scikit-Learn, NumPy, Matplotlib | Implements univariate Stochastic Gradient Descent regression on synthetic data without train/test split or feature scaling, evaluating baseline metrics and analyzing optimistic evaluation / overfitting risks. | [View Project](./12-sgd-regressor-synthetic-data.ipynb) |
 | 13 | Regularized Regression Models with a Noise Feature | Python, NumPy, Matplotlib, Scikit-learn | Compares SGDRegressor, Lasso, Ridge, and ElasticNet on synthetic regression data, adding a random noise feature to visualize predictions and inspect model coefficients. | [View Project](./13-regularized-regression-noise-feature-analysis.ipynb) |
-| 14 | Regularized Regression on Diabetes Data | Python, NumPy, Pandas, Scikit-Learn | Applies Lasso regularization to the Diabetes dataset, evaluates regression performance with R², and identifies features with low or zero coefficients. | [View Project](./14-diabetes-regression-regularization.ipynb) |
+| 14 | Diabetes Regression with SGD & Lasso Regularization | Python, Scikit-Learn, Pandas, NumPy | Implements linear regression via SGDRegressor on standardized Diabetes data, evaluates generalization across metrics (MSE, RMSE, MAE, MAPE, R²), and inspects Lasso feature shrinkage. | [View Project](./14-diabetes-regression-regularization.ipynb) |
+
 
 
 
@@ -351,19 +352,35 @@ Explore how adding a random noise feature affects regression models with differe
 
 ---
 
-## Project 14: Diabetes Regression with Lasso Regularization
+
+## Project 14: Diabetes Regression with SGD and Lasso Regularization
 
 ### Objective
+Implement stochastic gradient descent regression (`SGDRegressor`) on the Scikit-Learn Diabetes dataset, evaluate generalization performance using standard continuous evaluation metrics, and examine feature coefficient shrinkage and selection behavior using `Lasso` regularization.
 
-Apply Lasso regularization to the Diabetes dataset, evaluate the model using the R² metric, and inspect feature coefficients to identify features with smaller or zero contributions.
+### Workflow & Key Concepts
+1. **Dataset Ingestion & Exploration:** Loaded the Diabetes diagnostic dataset via `load_diabetes`, structured raw feature observations into a pandas DataFrame, and extracted predictor matrices alongside continuous disease progression targets.
+2. **Data Partitioning:** Split observations into training (80%) and testing (20%) subsets using `train_test_split(..., test_size=0.2, random_state=42)` to establish an unbiased held-out evaluation baseline.
+3. **Feature Scaling Pipeline:** Applied `StandardScaler` to normalize feature distributions across differing measurement scales, ensuring gradient-based optimization stability without introducing test-set leakage.
+4. **Baseline Model Training:** Fitted an unregularized `SGDRegressor(max_iter=1000)` on scaled training features and generated comparative train versus test predictions.
+5. **Comprehensive Metric Evaluation:** Quantified prediction accuracy using Mean Squared Error (MSE), Root Mean Squared Error (RMSE), Mean Absolute Error (MAE), Mean Absolute Percentage Error (MAPE), and the Coefficient of Determination ($R^2$).
+6. **L1 Regularization Inspection:** Fitted a `Lasso(alpha=0.1)` regressor to observe feature weight attenuation and analyze sparse weight vectors.
 
-### Workflow and Key Concepts
+### Evaluation Results & Diagnostics
 
-1. **Dataset Loading:** Loads the Diabetes dataset from Scikit-Learn using `load_diabetes`.
-2. **Feature and Target Preparation:** Uses the dataset features as input variables and the `target` column as the continuous prediction target.
-3. **Train/Test Split:** Divides the dataset into training and testing subsets using `train_test_split`.
-4. **Feature Scaling:** Applies `StandardScaler` to the training features and transforms the test features using the same scaler.
-5. **Baseline Regression:** Trains an `SGDRegressor` and evaluates its performance using MSE, RMSE, MAE, MAPE, and R².
-6. **Lasso Regularization:** Trains a `Lasso` model with `alpha=0.1` and generates predictions for the test set.
-7. **Coefficient Inspection:** Examines the learned Lasso coefficients and compares their magnitudes with the corresponding feature names.
-8. **Feature Filtering:** Uses coefficient values to identify features with low or zero coefficients.
+| Metric / Diagnostic | Training Value | Testing Value | Interpretation |
+| :--- | :--- | :--- | :--- |
+| **Mean Squared Error (MSE)** | ~2891.50 | ~2934.61 | Moderate variance in squared residuals; minimal train-test gap highlights low model variance. |
+| **Root Mean Squared Error (RMSE)** | ~53.77 | ~54.17 | Typical deviation of roughly 54 target units on unseen records. |
+| **Mean Absolute Error (MAE)** | ~43.63 | ~43.36 | Average absolute magnitude of individual prediction residuals across samples. |
+| **Mean Absolute Percentage Error (MAPE)** | ~0.3901 (39.01%) | ~0.4124 (41.24%) | Relative percentage discrepancy across continuous progression indices. |
+| **Coefficient of Determination ($R^2$)** | ~0.5241 | ~0.4461 | Explains ~44.6% of target variance on test data; indicative of solid baseline linear fit. |
+| **Lasso Learned Coefficients ($\alpha=0.1$)** | Reported in array | Reported in array | Retains non-zero weights with shrinkage; smallest absolute magnitude observed on feature index 6 (`s1` / `0.548`). |
+
+### Technical Takeaway & Best Practices
+- **Generalization vs. Overfitting:** The balanced train and test scores ($R^2_{train} \approx 0.52$ vs. $R^2_{test} \approx 0.45$) show that the model learns generalizable linear relationships without memorizing training samples.
+- **Sensitivity of First-Order Solvers:** Gradient descent algorithms (`SGDRegressor`) are sensitive to feature scales; standardizing features prevents disproportionate weight updates across heterogeneous columns.
+- **Leakage Prevention:** Standard scaling parameters (`mean_`, `scale_`) must be computed exclusively on `X_train` (`fit_transform`) and applied to `X_test` via `transform` to preserve test data isolation.
+- **Direction vs. Magnitude in Weights:** Feature importance is governed by absolute coefficient magnitude ($|w_i|$), not algebraic sign. High-magnitude negative coefficients indicate strong inverse relationships rather than low utility.
+- **Sparsity Dynamics in Lasso:** L1 penalty forces less informative weights toward zero. When selecting a mild penalty ($\alpha = 0.1$), coefficients are shrunk continuously; higher regularization strengths ($\alpha \ge 1.0$) are necessary to enforce strict parameter zeroing.
+
