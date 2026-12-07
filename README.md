@@ -18,6 +18,8 @@ Welcome to my Machine Learning repository. This repository documents hands-on ex
 | 10 | House Price Prediction (Scikit-Learn — Train/Test Split) | Python, Scikit-Learn, Pandas, NumPy | Implements univariate Linear Regression using Scikit-Learn, evaluates predictions on a held-out test set using MSE, MAE, RMSE, MAPE, and R², and includes an interactive price prediction. | [View Project](./10-house-price-prediction-train-test-split.ipynb) · [Download Dataset](./HousePricePrediction.xlsx) |
 | 11 | House Price Prediction (Linear vs. Huber Regression) | Python, Scikit-Learn, Pandas, NumPy | Compares Linear Regression and Huber Regression for house price prediction using `LotArea`, and evaluates both models on a held-out test set using MSE and R². | [View Project](./11-huber-regression-house-price.ipynb) · [Download Dataset](./HousePricePrediction.xlsx) |
 | 12 | SGD Regressor on Synthetic Data (Overfitting & Baseline Evaluation) | Python, Scikit-Learn, NumPy, Matplotlib | Implements univariate Stochastic Gradient Descent regression on synthetic data without train/test split or feature scaling, evaluating baseline metrics and analyzing optimistic evaluation / overfitting risks. | [View Project](./12-sgd-regressor-synthetic-data.ipynb) |
+| 13 | Regularized Regression Models with a Noise Feature | Python, NumPy, Matplotlib, Scikit-learn | Compares SGDRegressor, Lasso, Ridge, and ElasticNet on synthetic regression data, adding a random noise feature to visualize predictions and inspect model coefficients. | [View Project](./13-regularized-regression-noise-feature-analysis.ipynb) |
+
 
 
 
@@ -316,3 +318,34 @@ Implement Stochastic Gradient Descent (`SGDRegressor`) on a univariate synthetic
 ### Technical Takeaway & Best Practices
 - **Overfitting Risk & Data Leakage:** Achieving $R^2 \approx 0.99$ on small synthetic datasets without a held-out validation set hides true generalization errors. In real-world workflows, a strict train/test split or K-Fold validation is essential.
 - **Importance of Feature Scaling:** `SGDRegressor` optimizes weights via iterative gradient steps and is mathematically sensitive to feature scales. While standard scaling was imported (`StandardScaler`), omitting it in gradient-based algorithms can cause slower convergence or numerical instability on multi-scale datasets.
+
+---
+## Project 13: Regularized Regression Models with a Noise Feature
+
+### Objective
+Explore how adding a random noise feature affects regression models with different regularization methods. The project generates a synthetic dataset, fits `SGDRegressor` on the original feature, then adds a random feature and compares the fitted predictions and coefficients of `Lasso`, `Ridge`, and `ElasticNet`.
+
+### Workflow & Key Concepts
+1. **Synthetic Data Generation:** Generates a single-feature regression dataset ($N=50$) using Scikit-Learn's `make_regression` with target noise ($\sigma = 5$).
+2. **Baseline SGD Regression:** Fits `SGDRegressor` using the original feature and examines its predictions.
+3. **Adding a Noise Feature:** Creates an additional random feature with `np.random.random(50)` and combines it with the original feature. In the resulting matrix, the first column is the random feature and the second column is the original feature.
+4. **Regularized Model Training:** Fits `Lasso`, `Ridge`, and `ElasticNet` on the two-feature dataset to examine their predictions and learned coefficients.
+5. **Visual Comparison:** Plots the models’ predictions and examines their coefficients to compare how the regularized models behave with the added noise feature.
+
+### Evaluation Results & Diagnostics
+
+| Model / Diagnostic | Result | Interpretation |
+| :--- | :--- | :--- |
+| **SGDRegressor** | Visualized | Fitted on the original feature; no numerical evaluation metrics are reported. |
+| **Lasso** | Visualized | Fitted on the original and random features; predictions and coefficients are examined. |
+| **Ridge** | Visualized | Fitted on the original and random features; predictions and coefficients are examined. |
+| **ElasticNet** | Visualized | Fitted on the original and random features; predictions and coefficients are examined. |
+| **Numerical Metrics** | Not reported | The shown code does not calculate metrics such as $R^2$, MSE, MAE, RMSE, or MAPE. |
+
+### Technical Takeaway & Best Practices
+- **Effect of a Noise Feature:** Adding an unrelated random feature makes it possible to inspect how each regularization model assigns coefficients when given a potentially uninformative input. The coefficient values and prediction plots should be interpreted as observations from this dataset, not as proof that a model always removes noise.
+- **Comparing Regularization Methods:** `Lasso`, `Ridge`, and `ElasticNet` apply different forms of regularization. Comparing their fitted coefficients and predictions helps illustrate how their behavior differs on the same feature set.
+- **Reproducibility:** `random_state=42` in `make_regression` makes the generated regression data reproducible, but the added feature created with `np.random.random(50)` is not fixed by that argument. Therefore, the noise feature—and potentially the model results—can change between runs.
+- **Evaluation Limitation:** The models are fitted and examined on the generated data; the shown workflow does not include a train/test split or report held-out evaluation metrics. The plots and coefficients describe the fitted data, but do not establish generalization performance.
+
+---
