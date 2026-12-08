@@ -20,7 +20,10 @@ Welcome to my Machine Learning repository. This repository documents hands-on ex
 | 12 | SGD Regressor on Synthetic Data (Overfitting & Baseline Evaluation) | Python, Scikit-Learn, NumPy, Matplotlib | Implements univariate Stochastic Gradient Descent regression on synthetic data without train/test split or feature scaling, evaluating baseline metrics and analyzing optimistic evaluation / overfitting risks. | [View Project](./12-sgd-regressor-synthetic-data.ipynb) |
 | 13 | Regularized Regression Models with a Noise Feature | Python, NumPy, Matplotlib, Scikit-learn | Compares SGDRegressor, Lasso, Ridge, and ElasticNet on synthetic regression data, adding a random noise feature to visualize predictions and inspect model coefficients. | [View Project](./13-regularized-regression-noise-feature-analysis.ipynb) |
 | 14 | Diabetes Regression with SGD & Lasso Regularization | Python, Scikit-Learn, Pandas, NumPy | Implements linear regression via SGDRegressor on standardized Diabetes data, evaluates generalization across metrics (MSE, RMSE, MAE, MAPE, R²), and inspects Lasso feature shrinkage. | [View Project](./14-diabetes-regression-regularization.ipynb) |
-15 | Diabetes Regression & Lasso Feature Selection | Python, Scikit-Learn, Pandas, NumPy, Matplotlib | Implements SGDRegressor on the Diabetes dataset, performs multi-split metric evaluation (MSE, MAE, MAPE, RMSE, R²), and identifies active predictive features via Lasso L1 penalty shrinkage. | [View Project](./15-diabetes-feature-selection-lasso.ipynb)
+15 | Diabetes Regression & Lasso Feature Selection | Python, Scikit-Learn, Pandas, NumPy, Matplotlib | Implements SGDRegressor on the Diabetes dataset, performs multi-split metric evaluation (MSE, MAE, MAPE, RMSE, R²), and identifies active predictive features via Lasso L1 penalty shrinkage. | [View Project](./15-diabetes-feature-selection-lasso.ipynb) |
+| 16 | Diabetes Hyperparameter Tuning with GridSearchCV | Python, Scikit-Learn, Pandas, NumPy | Optimizes SGDRegressor hyperparameters on the Diabetes dataset using 5-fold cross-validated GridSearchCV ($R^2$ scoring) to determine optimal learning rates and convergence thresholds. | [View Project](./16-diabetes-hyperparameter-tuning-gridsearch.ipynb) |
+
+
 
 
 
@@ -410,3 +413,26 @@ Fit an SGD-based linear model on the Scikit-Learn Diabetes dataset, evaluate pre
 - **L1 Sparsity for Feature Selection**: Unlike L2 regularization (Ridge) which merely scales down weights, L1 regularization (Lasso) can force coefficients to exactly zero, isolating a sparse subset of informative explanatory variables.
 - **Dimensional Alignment**: Feature filtering through Lasso requires matching selected column indices identically between training and inference data pipelines to maintain input dimensional consistency.
 
+---
+
+## Project 16: Diabetes Hyperparameter Tuning via GridSearchCV Overview
+
+### Objective
+Systematically identify the optimal hyperparameter configuration for a Stochastic Gradient Descent Regressor (`SGDRegressor`) on the Scikit-Learn Diabetes dataset, preventing underfitting and premature convergence while evaluating cross-validation generalization performance.
+
+### Workflow and Architecture
+1. **Data Preprocessing & Splitting:** Partitioned the standardized Diabetes feature matrix into an 80/20 train-test ratio.
+2. **Search Space Formulation:** Constructed a structured grid exploring learning rates (`eta0`), convergence criteria (`tol`, `max_iter`), and early stopping patience (`n_iter_no_change`).
+3. **Cross-Validated Grid Search:** Fitted candidate models across 5 folds scored against the $R^2$ metric, utilizing parallel CPU scheduling (`n_jobs=-1`) for fast execution.
+4. **Model Selection:** Extracted the best-performing estimator and optimal parameter dictionary.
+
+### Optimal Hyperparameters Found
+* **Initial Learning Rate (`eta0`):** `0.1`
+* **Maximum Iterations (`max_iter`):** `100`
+* **Tolerance (`tol`):** `0.001`
+* **Patience (`n_iter_no_change`):** `5`
+
+### Technical Takeaways
+* **Automated Optimization vs. Manual Tuning:** `GridSearchCV` eliminates guesswork by systematically evaluating model permutations across independent data folds.
+* **Sensitivity to Learning Rate:** SGD convergence is heavily influenced by `eta0`; a balanced learning rate prevents both gradient explosion and slow plateauing.
+* **Computational Efficiency:** Leveraging parallel jobs (`n_jobs=-1`) reduces hyperparameter search time when evaluating multiple cross-validation folds.
