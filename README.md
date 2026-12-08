@@ -20,6 +20,7 @@ Welcome to my Machine Learning repository. This repository documents hands-on ex
 | 12 | SGD Regressor on Synthetic Data (Overfitting & Baseline Evaluation) | Python, Scikit-Learn, NumPy, Matplotlib | Implements univariate Stochastic Gradient Descent regression on synthetic data without train/test split or feature scaling, evaluating baseline metrics and analyzing optimistic evaluation / overfitting risks. | [View Project](./12-sgd-regressor-synthetic-data.ipynb) |
 | 13 | Regularized Regression Models with a Noise Feature | Python, NumPy, Matplotlib, Scikit-learn | Compares SGDRegressor, Lasso, Ridge, and ElasticNet on synthetic regression data, adding a random noise feature to visualize predictions and inspect model coefficients. | [View Project](./13-regularized-regression-noise-feature-analysis.ipynb) |
 | 14 | Diabetes Regression with SGD & Lasso Regularization | Python, Scikit-Learn, Pandas, NumPy | Implements linear regression via SGDRegressor on standardized Diabetes data, evaluates generalization across metrics (MSE, RMSE, MAE, MAPE, R²), and inspects Lasso feature shrinkage. | [View Project](./14-diabetes-regression-regularization.ipynb) |
+15 | Diabetes Regression & Lasso Feature Selection | Python, Scikit-Learn, Pandas, NumPy, Matplotlib | Implements SGDRegressor on the Diabetes dataset, performs multi-split metric evaluation (MSE, MAE, MAPE, RMSE, R²), and identifies active predictive features via Lasso L1 penalty shrinkage. | [View Project](./15-diabetes-feature-selection-lasso.ipynb)
 
 
 
@@ -377,3 +378,35 @@ The coefficient of determination, R², describes how much of the target variatio
 - **Train-Test Comparison:** Evaluating both subsets provides a useful view of model fit and generalization; neither score alone gives the full picture.
 - **Interpreting Lasso Coefficients:** Lasso shrinks coefficients through an L1 penalty. A coefficient’s magnitude indicates the strength of its contribution within the fitted model, while its sign indicates the direction of the relationship.
 - **Feature Selection:** Lasso can set some coefficients exactly to zero, but this depends on the data and the chosen regularization strength. A small coefficient is not automatically zero or proof that a feature is unimportant in every context.
+
+---
+## Project 15: Diabetes Regression & Lasso Feature Selection
+
+### Objective
+Fit an SGD-based linear model on the Scikit-Learn Diabetes dataset, evaluate prediction performance across train, test, and pooled datasets using multiple error and goodness-of-fit metrics, and leverage Lasso (L1) regularization to perform feature selection by identifying active non-zero predictor coefficients.
+
+### Workflow & Key Concepts
+1. **Dataset Loading & Formatting**: Loaded the Diabetes benchmark dataset into a pandas DataFrame and extracted the predictor matrix and target vector using `load_diabetes(return_X_y=True, as_frame=True)`.
+2. **Train-Test Partitioning**: Partitioned the observations into an 80% training split and a 20% held-out test split with sample shuffling (`shuffle=True`).
+3. **SGD Regression Modeling**: Configured `SGDRegressor` using iterative learning rate control, an L2 default penalty, and convergence criteria (`early_stopping=True`, `tol=1e-6`, `n_iter_no_change=20`).
+4. **Residual Inspection**: Plotted prediction residual differences on the training set to observe model behavior and baseline fit.
+5. **Multi-Subset Metric Evaluation**: Assessed model performance comprehensively across the full dataset, training subset, and test subset using:
+   - Mean Squared Error (MSE)
+   - Mean Absolute Error (MAE)
+   - Mean Absolute Percentage Error (MAPE)
+   - Root Mean Squared Error (RMSE)
+   - Coefficient of Determination (R²)
+6. **Lasso Regularization**: Trained a `Lasso` estimator (`alpha=0.05`) to apply L1 penalty shrinkage directly on feature weights.
+7. **Feature Selection**: Inspected coefficient vector sparsity (`coef_`), isolated indices of non-zero predictors (`sex`, `bmi`, `bp`, `s1`, `s3`, `s5`, `s6`), and extracted the retained feature subset.
+
+### Evaluation & Observations
+- Evaluating the model across separate training and testing subsets highlighted generalization performance on unseen samples compared to baseline pooled data metrics.
+- Comparing error metrics (MSE, MAE, RMSE) and goodness-of-fit ($R^2$) between train and test partitions confirmed consistent model stability without extreme variance inflation.
+- Lasso regularization drove selected weak or redundant feature coefficients toward zero, verifying L1 penalty effectiveness as an automated feature-selection mechanism for linear estimators.
+
+### Technical Takeaways
+- **Evaluating Across Partitions**: Monitoring metrics across both train and test splits is essential to detect overfitting that pooled whole-dataset evaluation typically hides.
+- **Metric Diversity**: Using $R^2$ together with scale-dependent metrics (MSE, RMSE, MAE) and percentage-based metrics (MAPE) provides a complete picture of residual dispersion and relative predictive accuracy.
+- **L1 Sparsity for Feature Selection**: Unlike L2 regularization (Ridge) which merely scales down weights, L1 regularization (Lasso) can force coefficients to exactly zero, isolating a sparse subset of informative explanatory variables.
+- **Dimensional Alignment**: Feature filtering through Lasso requires matching selected column indices identically between training and inference data pipelines to maintain input dimensional consistency.
+
