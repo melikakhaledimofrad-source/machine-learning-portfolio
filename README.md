@@ -22,6 +22,7 @@ Welcome to my Machine Learning repository. This repository documents hands-on ex
 | 14 | Diabetes Regression with SGD & Lasso Regularization | Python, Scikit-Learn, Pandas, NumPy | Implements linear regression via SGDRegressor on standardized Diabetes data, evaluates generalization across metrics (MSE, RMSE, MAE, MAPE, R²), and inspects Lasso feature shrinkage. | [View Project](./14-diabetes-regression-regularization.ipynb) |
 15 | Diabetes Regression & Lasso Feature Selection | Python, Scikit-Learn, Pandas, NumPy, Matplotlib | Implements SGDRegressor on the Diabetes dataset, performs multi-split metric evaluation (MSE, MAE, MAPE, RMSE, R²), and identifies active predictive features via Lasso L1 penalty shrinkage. | [View Project](./15-diabetes-feature-selection-lasso.ipynb) |
 | 16 | Diabetes Hyperparameter Tuning with GridSearchCV | Python, Scikit-Learn, Pandas, NumPy | Optimizes SGDRegressor hyperparameters on the Diabetes dataset using 5-fold cross-validated GridSearchCV ($R^2$ scoring) to determine optimal learning rates and convergence thresholds. | [View Project](./16-diabetes-hyperparameter-tuning-gridsearch.ipynb) |
+| 17 | Caltech-101 Visual Object Classifier using HOG & Tuned SVM | Multi-class image classification on Caltech-101 using aspect-ratio-preserving padding, HOG feature extraction (8,100 dims), and SVM tuned with GridSearchCV. | [Notebook](./17-caltech101-object-classifier-hog-svm.ipynb) |
 
 
 
@@ -436,3 +437,32 @@ Systematically identify the optimal hyperparameter configuration for a Stochasti
 * **Automated Optimization vs. Manual Tuning:** `GridSearchCV` eliminates guesswork by systematically evaluating model permutations across independent data folds.
 * **Sensitivity to Learning Rate:** SGD convergence is heavily influenced by `eta0`; a balanced learning rate prevents both gradient explosion and slow plateauing.
 * **Computational Efficiency:** Leveraging parallel jobs (`n_jobs=-1`) reduces hyperparameter search time when evaluating multiple cross-validation folds.
+---
+## Project 17: Caltech-101 Visual Object Classifier using HOG & Tuned SVM Overview
+
+### Objective
+
+Classify real-world multi-class images from the benchmark Caltech-101 dataset by building an end-to-end Classical Computer Vision and Machine Learning pipeline, utilizing aspect-ratio-preserving padding, dense Histogram of Oriented Gradients (`HOG`) feature descriptors, and hyperparameter optimization via `GridSearchCV` on a Support Vector Machine (`SVC`) classifier.
+
+### Workflow and Architecture
+
+1. **Dataset Ingestion & Class Cleaning:** Ingested 102 category directories from the Caltech-101 dataset, filtered out the background category (`BACKGROUND_Google`), and retained 101 distinct visual object classes comprising 8,677 total images.
+2. **Aspect-Ratio-Preserving Preprocessing:** Addressed diverse image resolutions by resizing while preserving native aspect ratios through proportional scaling and zero-padding (letterboxing) to a standardized shape of $128 \times 128$ pixels in single-channel grayscale (`cv2.cvtColor`, `cv2.resize`, `cv2.copyMakeBorder`).
+3. **Dense Feature Extraction (`HOG`):** Computed directional gradient histograms using `skimage.feature.hog` with `orientations=9`, `pixels_per_cell=(16, 16)`, and `cells_per_block=(2, 2)`, producing a uniform, compact 8,100-dimensional numerical representation per image (`(8677, 8100)`).
+4. **Data Splitting & Feature Scaling:** Stratified the dataset into training (80%) and testing (20%) partitions via `train_test_split`, followed by zero-mean unit-variance feature standardization using `StandardScaler`.
+5. **Hyperparameter Tuning & Optimization:** Conducted systematic cross-validated parameter optimization via `GridSearchCV` across kernel types (`'rbf'`, `'linear'`), regularization penalty $C \in [1, 10]$, and kernel coefficient $\gamma \in [\text{'scale'}, 0.01]$ to identify the optimal margin configuration.
+6. **Per-Class Granular Evaluation:** Computed model test performance (~43.3% multi-class accuracy across 101 challenging categories) and generated a structured Pandas DataFrame mapping file names, true classes, model predictions, and confidence percentages.
+
+### Skills and Technologies
+
+- **Languages:** Python 3
+- **Data Manipulation:** NumPy, Pandas
+- **Computer Vision & Image Processing:** OpenCV (`cv2`), Scikit-Image (`skimage.feature.hog`), PIL
+- **Machine Learning & Model Tuning:** Scikit-Learn (`SVC`, `GridSearchCV`, `StandardScaler`, `train_test_split`, `classification_report`)
+- **Visualization:** Matplotlib
+- **Tools:** Google Colab, Jupyter Notebook, Git, GitHub
+
+### Output and Example Results
+
+The trained RBF-kernel SVM classifier ($C=10, \gamma=\text{'scale'}$) achieved ~43.3% multi-class accuracy across 101 visual classes on the test set. Class-level granular analysis revealed distinct performance groupings: 10 high-performing classes (>70% accuracy) characterized by rigid geometry and high contrast (e.g., motorbikes, airplanes), 9 moderate-performing classes (30% to 70%), and 82 challenging classes (<30%) influenced by strong intra-class variance and Caltech-101 sample count imbalance.
+
