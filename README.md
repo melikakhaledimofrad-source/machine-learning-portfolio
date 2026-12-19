@@ -468,3 +468,24 @@ Classify real-world multi-class images from the benchmark Caltech-101 dataset by
 
 The trained RBF-kernel SVM classifier ($C=10, \gamma=\text{'scale'}$) achieved ~43.3% multi-class accuracy across 101 visual classes on the test set. Class-level granular analysis revealed distinct performance groupings: 10 high-performing classes (>70% accuracy) characterized by rigid geometry and high contrast (e.g., motorbikes, airplanes), 9 moderate-performing classes (30% to 70%), and 82 challenging classes (<30%) influenced by strong intra-class variance and Caltech-101 sample count imbalance.
 
+---
+
+## Project 18: Density-Based Spatial Clustering (DBSCAN) Overview
+
+### Objective
+Implement an unsupervised density-based spatial clustering pipeline using DBSCAN on synthetic Gaussian distributions, demonstrating arbitrary cluster identification without predefining cluster counts ($k$), while automatically filtering sparse anomalies and noise points.
+
+### Workflow and Architecture
+1. **Synthetic Data Synthesis**: Generating isotropic 2D Gaussian point distributions using `make_blobs` with controlled variance and sample density.
+2. **Ground-Truth Exploration**: Mapping coordinate features via 2D scatter plots to observe spatial separation and class overlap.
+3. **Density-Based Modeling**: Fitting `DBSCAN` with defined maximum neighborhood radius ($\varepsilon = 0.4$) and density threshold (`min_samples = 4`).
+4. **Cluster Assignment & Noise Segregation**: Extracting dense core clusters and segregating outlier samples assigned to label `-1`.
+5. **Categorical Color Mapping**: Visualizing clustered coordinate spaces using the `viridis` colormap to evaluate boundary discrimination.
+
+### Skills and Technologies
+- **Languages**: Python 3
+- **Machine Learning**: Scikit-Learn (DBSCAN, make_blobs)
+- **Data Manipulation**: NumPy (Array Slicing, Boolean Indexing)
+- **Data Visualization**: Matplotlib (2D Scatter Plots, Colormaps)
+- **Tools**: Jupyter Notebook, Git, GitHub
+
