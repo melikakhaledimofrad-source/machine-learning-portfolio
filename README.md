@@ -23,6 +23,8 @@ Welcome to my Machine Learning repository. This repository documents hands-on ex
 15 | Diabetes Regression & Lasso Feature Selection | Python, Scikit-Learn, Pandas, NumPy, Matplotlib | Implements SGDRegressor on the Diabetes dataset, performs multi-split metric evaluation (MSE, MAE, MAPE, RMSE, R²), and identifies active predictive features via Lasso L1 penalty shrinkage. | [View Project](./15-diabetes-feature-selection-lasso.ipynb) |
 | 16 | Diabetes Hyperparameter Tuning with GridSearchCV | Python, Scikit-Learn, Pandas, NumPy | Optimizes SGDRegressor hyperparameters on the Diabetes dataset using 5-fold cross-validated GridSearchCV ($R^2$ scoring) to determine optimal learning rates and convergence thresholds. | [View Project](./16-diabetes-hyperparameter-tuning-gridsearch.ipynb) |
 | 17 | Caltech-101 Visual Object Classifier using HOG & Tuned SVM | Python, OpenCV, Scikit-Learn, Scikit-Image, NumPy, Pandas | Multi-class image classification on Caltech-101 using aspect-ratio-preserving padding, HOG feature extraction (8,100 dims), and SVM tuned with GridSearchCV. | [View Project](./17-caltech101-object-classifier-hog-svm.ipynb) |
+| 18 | Density-Based Spatial Clustering (DBSCAN) | Python, Scikit-Learn, NumPy, Matplotlib | Unsupervised spatial clustering on synthetic blob distributions using DBSCAN, exploring neighborhood radius ($\varepsilon$), core sample density thresholds, and automated noise separation. | [View Project](./18-dbscan-clustering-synthetic-data.ipynb) |
+
 
 
 
