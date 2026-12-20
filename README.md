@@ -491,3 +491,23 @@ Implement an unsupervised density-based spatial clustering pipeline using DBSCAN
 - **Data Visualization**: Matplotlib (2D Scatter Plots, Colormaps)
 - **Tools**: Jupyter Notebook, Git, GitHub
 
+---
+
+## Project 19: Optimal K Selection via Elbow Method Overview
+
+### Objective
+Implement an unsupervised hyperparameter optimization workflow using the Elbow Method to determine the optimal cluster count ($K$) in K-Means clustering, analyzing Within-Cluster Sum of Squares (WCSS / Inertia) across multiple centroid configurations.
+
+### Workflow and Architecture
+1. **Synthetic Data Synthesis**: Generating isotropic 2D Gaussian cluster distributions using `make_blobs` with known cluster centers and standard deviation.
+2. **Exploratory Spatial Mapping**: Rendering coordinate feature scatter plots to evaluate spatial density and cluster boundaries.
+3. **Iterative K-Means Modeling**: Fitting independent `KMeans` estimators across an evaluation range of $K \in [1, 10]$ with fixed random seeds for reproducible convergence.
+4. **WCSS / Inertia Extraction**: Computing intra-cluster squared Euclidean distances (`inertia_`) per candidate model to evaluate clustering compactness.
+5. **Elbow Curve Diagnostics**: Plotting inertia progression against cluster counts to identify the geometric inflection point indicating the most parsimonious $K$.
+
+### Skills and Technologies
+- **Languages**: Python 3
+- **Machine Learning**: Scikit-Learn (KMeans, make_blobs)
+- **Data Manipulation**: NumPy (Array Operations)
+- **Data Visualization**: Matplotlib (Line Plots, Markers, Coordinate Scatters)
+- **Tools**: Jupyter Notebook, Git, GitHub
