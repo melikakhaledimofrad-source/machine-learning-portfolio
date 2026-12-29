@@ -25,6 +25,9 @@ Welcome to my Machine Learning repository. This repository documents hands-on ex
 | 17 | Caltech-101 Visual Object Classifier using HOG & Tuned SVM | Python, OpenCV, Scikit-Learn, Scikit-Image, NumPy, Pandas | Multi-class image classification on Caltech-101 using aspect-ratio-preserving padding, HOG feature extraction (8,100 dims), and SVM tuned with GridSearchCV. | [View Project](./17-caltech101-object-classifier-hog-svm.ipynb) |
 | 18 | Density-Based Spatial Clustering (DBSCAN) | Python, Scikit-Learn, NumPy, Matplotlib | Unsupervised spatial clustering on synthetic blob distributions using DBSCAN, exploring neighborhood radius ($\varepsilon$), core sample density thresholds, and automated noise separation. | [View Project](./18-dbscan-clustering-synthetic-data.ipynb) |
 | 19 | Optimal K Selection via Elbow Method | Python, Scikit-Learn, NumPy, Matplotlib | Unsupervised hyperparameter optimization in K-Means clustering, iteratively tracking Within-Cluster Sum of Squares (WCSS / Inertia) across candidate $K$ values to detect optimal cluster counts. | [View Project](./19-kmeans-elbow-method-optimal-k.ipynb) |
+| 20 | Olivetti Face Recognition via AdaBoost | Python, Scikit-learn, NumPy, Matplotlib, Seaborn | A multi-class face recognition pipeline using AdaBoostClassifier built upon Decision Tree base estimators on the Olivetti Faces dataset (4096 flattened pixel features). | [View Project](020-face-recognition-adaboost.ipynb) |
+| 21 | Olivetti Face Recognition via Linear SVC | Python, Scikit-learn, NumPy, Matplotlib, Seaborn | High-accuracy multi-class face recognition using a Support Vector Classifier (SVC with linear kernel) on high-dimensional image pixel vectors achieving 97% accuracy. | [View Project](021-face-recognition-svc.ipynb) |
+
 
 
 
@@ -509,5 +512,42 @@ Implement an unsupervised hyperparameter optimization workflow using the Elbow M
 - **Languages**: Python 3
 - **Machine Learning**: Scikit-Learn (KMeans, make_blobs)
 - **Data Manipulation**: NumPy (Array Operations)
+
+---
+# Project 20: Multi-Class Face Recognition via AdaBoost Classifier
+
+## Project Overview
+This project implements a multi-class face classification pipeline on the benchmark **Olivetti Faces** dataset using an ensemble **AdaBoostClassifier** powered by Decision Tree base estimators. It processes high-dimensional flattened image tensors (4,096 features per sample across 40 distinct subjects) to evaluate the performance of boosting methods on raw pixel space.
+
+## Key Objectives:
+- Load and inspect the Olivetti Faces dataset (400 samples, 64x64 grayscale images flattened to 4,096 features, 40 classes).
+- Perform stratified train-test splitting (80/20 ratio) to preserve class distribution across folds.
+- Construct and configure an ensemble AdaBoost model (`AdaBoostClassifier` with 100 estimators and Decision Tree base learners).
+- Evaluate multi-class performance using classification reports (`precision`, `recall`, `f1-score`) and visualize error patterns via Seaborn confusion matrix heatmaps.
+
+## Skills and Technologies:
+- **Languages:** Python 3
+- **Data Manipulation:** NumPy, Matplotlib, Seaborn
+- **Machine Learning:** Scikit-Learn (`fetch_olivetti_faces`, `train_test_split`, `AdaBoostClassifier`, `DecisionTreeClassifier`, `classification_report`, `confusion_matrix`)
+- **Tools:** Jupyter Notebook, PyCharm, Git, GitHub
+
+---
+# Project 21: High-Accuracy Face Recognition via Linear Support Vector Classifier (SVC)
+
+## Project Overview
+This project explores high-dimensional multi-class image classification on the **Olivetti Faces** dataset using a **Linear Support Vector Classifier (SVC)**. Given the high-dimensional sparse nature of flattened pixel vectors (4,096 dimensions), linear SVMs excel at finding optimal hyperplane margins between distinct facial classes, achieving exceptional classification accuracy (97%).
+
+## Key Objectives:
+- Initialize and preprocess the Olivetti Faces image benchmark (400 samples, 4,096 flattened pixel features, 40 classes).
+- Execute stratified 80/20 train-test partitioning to ensure balanced evaluation across all 40 subjects.
+- Fit a Support Vector Classifier with a linear kernel (`SVC(kernel='linear', C=1.0)`) to the high-dimensional feature space.
+- Generate comprehensive classification metrics and visualize multi-class prediction accuracy using Seaborn confusion matrix heatmaps.
+
+## Skills and Technologies:
+- **Languages:** Python 3
+- **Data Manipulation:** NumPy, Matplotlib, Seaborn
+- **Machine Learning:** Scikit-Learn (`fetch_olivetti_faces`, `train_test_split`, `SVC`, `classification_report`, `confusion_matrix`)
+- **Tools:** Jupyter Notebook, PyCharm, Git, GitHub
+
 - **Data Visualization**: Matplotlib (Line Plots, Markers, Coordinate Scatters)
 - **Tools**: Jupyter Notebook, Git, GitHub
