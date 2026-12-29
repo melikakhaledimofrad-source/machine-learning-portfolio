@@ -26,7 +26,7 @@ Welcome to my Machine Learning repository. This repository documents hands-on ex
 | 18 | Density-Based Spatial Clustering (DBSCAN) | Python, Scikit-Learn, NumPy, Matplotlib | Unsupervised spatial clustering on synthetic blob distributions using DBSCAN, exploring neighborhood radius ($\varepsilon$), core sample density thresholds, and automated noise separation. | [View Project](./18-dbscan-clustering-synthetic-data.ipynb) |
 | 19 | Optimal K Selection via Elbow Method | Python, Scikit-Learn, NumPy, Matplotlib | Unsupervised hyperparameter optimization in K-Means clustering, iteratively tracking Within-Cluster Sum of Squares (WCSS / Inertia) across candidate $K$ values to detect optimal cluster counts. | [View Project](./19-kmeans-elbow-method-optimal-k.ipynb) |
 | 20 | Olivetti Face Recognition via AdaBoost | Python, Scikit-learn, NumPy, Matplotlib, Seaborn | A multi-class face recognition pipeline using AdaBoostClassifier built upon Decision Tree base estimators on the Olivetti Faces dataset (4096 flattened pixel features). | [View Project](020-face-recognition-adaboost.ipynb) |
-| 21 | Olivetti Face Recognition via Linear SVC | Python, Scikit-learn, NumPy, Matplotlib, Seaborn | High-accuracy multi-class face recognition using a Support Vector Classifier (SVC with linear kernel) on high-dimensional image pixel vectors achieving 97% accuracy. | [View Project](021-face-recognition-svc.ipynb.ipynb) |
+| 21 | Olivetti Face Recognition via Linear SVC | Python, Scikit-learn, NumPy, Matplotlib, Seaborn | High-accuracy multi-class face recognition using a Support Vector Classifier (SVC with linear kernel) on high-dimensional image pixel vectors achieving 97% accuracy. | [View Project](021-face-recognition-svc.ipynb) |
 
 
 
